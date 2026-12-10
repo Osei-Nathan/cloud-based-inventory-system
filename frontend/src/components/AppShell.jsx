@@ -1,40 +1,60 @@
-import { NavLink } from 'react-router-dom'
+import { useState } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 export default function AppShell({ children }) {
   const { user, logout } = useAuth()
+  const [profileOpen, setProfileOpen] = useState(false)
+  const navigate = useNavigate()
+  const isAdmin = user?.role === 'ADMIN' || user?.is_superuser
+
+  const handleLogout = () => {
+    logout()
+    navigate('/login')
+  }
 
   return (
     <main className="app-shell">
       <aside className="sidebar">
-        <div className="sidebar-brand">
+        <NavLink to="/" className="sidebar-brand" title="Northstar dashboard" aria-label="Northstar dashboard">
           <div className="brand-mark small">N</div>
           <span>Northstar</span>
-        </div>
+        </NavLink>
 
         <nav>
-          <NavLink to="/" end className="nav-item">Dashboard</NavLink>
-          <NavLink to="/products" className="nav-item">Products</NavLink>
-          <NavLink to="/sales" className="nav-item">Sales</NavLink>
-          <NavLink to="/reports" className="nav-item">Reports</NavLink>
+          <NavLink to="/" end className="nav-item" title="Dashboard" aria-label="Dashboard">Dashboard</NavLink>
+          <NavLink to="/products" className="nav-item" title="Products" aria-label="Products">Products</NavLink>
+          <NavLink to="/sales" className="nav-item" title="Sales" aria-label="Sales">Sales</NavLink>
+          <NavLink to="/reports" className="nav-item" title="Reports" aria-label="Reports">Reports</NavLink>
+          {isAdmin && <NavLink to="/users" className="nav-item" title="Users" aria-label="Users">Users</NavLink>}
         </nav>
 
-        <button className="logout-button" onClick={logout}>Sign out</button>
-      </aside>
-
-      <section className="dashboard">
-        <header className="dashboard-header">
-          <div>
-            <p className="eyebrow">Inventory system</p>
-          </div>
-          <div className="user-badge">
+        <div className="profile-container">
+          <button
+            className="profile-trigger"
+            type="button"
+            onClick={() => setProfileOpen((open) => !open)}
+            aria-expanded={profileOpen}
+          >
             <div className="avatar">{user?.full_name?.charAt(0) || 'U'}</div>
-            <div>
+            <div className="profile-copy">
               <strong>{user?.full_name}</strong>
               <span>{user?.role}</span>
             </div>
-          </div>
-        </header>
+            <span className="profile-chevron">⌄</span>
+          </button>
+
+          {profileOpen && (
+            <div className="profile-menu">
+              <button type="button" onClick={() => { setProfileOpen(false); navigate('/profile') }}>Profile settings</button>
+              {isAdmin && <button type="button" onClick={() => { setProfileOpen(false); navigate('/users') }}>Manage users</button>}
+              <button type="button" className="profile-signout" onClick={handleLogout}>Sign out</button>
+            </div>
+          )}
+        </div>
+      </aside>
+
+      <section className="dashboard">
         {children}
       </section>
     </main>

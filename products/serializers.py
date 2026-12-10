@@ -30,7 +30,7 @@ class ProductSerializer(serializers.ModelSerializer):
         model = Product
         fields = (
             'id', 'name', 'description', 'sku', 'category', 'category_name',
-            'supplier', 'supplier_name', 'unit_price', 'stock_quantity',
+            'supplier', 'supplier_name', 'unit_price', 'stock_quantity', 'image',
             'low_stock_threshold', 'is_low_stock', 'stock_status',
             'created_by', 'created_by_email', 'created_at', 'updated_at'
         )

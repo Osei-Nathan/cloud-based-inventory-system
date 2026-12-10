@@ -29,6 +29,7 @@ export default function Products() {
   const [showForm, setShowForm] = useState(false)
   const [editingProduct, setEditingProduct] = useState(null)
   const [form, setForm] = useState(emptyForm)
+  const [imageFile, setImageFile] = useState(null)
 
   const isAdmin = user?.role === 'ADMIN' || user?.is_superuser
 
@@ -77,6 +78,7 @@ export default function Products() {
   const openCreate = () => {
     setEditingProduct(null)
     setForm(emptyForm)
+    setImageFile(null)
     setNotice('')
     setShowForm(true)
   }
@@ -92,6 +94,7 @@ export default function Products() {
       unit_price: product.unit_price,
       low_stock_threshold: product.low_stock_threshold,
     })
+    setImageFile(null)
     setNotice('')
     setShowForm(true)
   }
@@ -100,19 +103,22 @@ export default function Products() {
     setShowForm(false)
     setEditingProduct(null)
     setForm(emptyForm)
+    setImageFile(null)
   }
 
   const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
 
-    const payload = {
-      ...form,
-      category: Number(form.category),
-      supplier: Number(form.supplier),
-      unit_price: form.unit_price,
-      low_stock_threshold: Number(form.low_stock_threshold),
-    }
+    const payload = new FormData()
+    payload.append('name', form.name)
+    payload.append('description', form.description)
+    payload.append('sku', form.sku)
+    payload.append('category', String(Number(form.category)))
+    payload.append('supplier', String(Number(form.supplier)))
+    payload.append('unit_price', form.unit_price)
+    payload.append('low_stock_threshold', String(Number(form.low_stock_threshold)))
+    if (imageFile) payload.append('image', imageFile)
 
     try {
       if (editingProduct) {
@@ -221,7 +227,11 @@ export default function Products() {
               ) : visibleProducts.map((product) => (
                 <div className="product-table-row" role="row" key={product.id}>
                   <div className="product-name-cell">
-                    <div className="product-avatar">{product.name.charAt(0)}</div>
+                    {product.image ? (
+                      <img className="product-thumbnail" src={product.image} alt={product.name} />
+                    ) : (
+                      <div className="product-avatar">{product.name.charAt(0)}</div>
+                    )}
                     <div>
                       <strong>{product.name}</strong>
                       <span>{product.sku}</span>
@@ -282,6 +292,9 @@ export default function Products() {
                 <label>Unit price<input type="number" step="0.01" min="0" value={form.unit_price} onChange={(event) => setForm({ ...form, unit_price: event.target.value })} required /></label>
                 <label>Low-stock threshold<input type="number" min="0" value={form.low_stock_threshold} onChange={(event) => setForm({ ...form, low_stock_threshold: event.target.value })} required /></label>
                 <label className="full-width">Description<textarea value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} /></label>
+                <label className="full-width">Product image
+                  <input type="file" accept="image/*" onChange={(event) => setImageFile(event.target.files?.[0] || null)} />
+                </label>
                 <div className="modal-actions full-width">
                   <button className="secondary-button" type="button" onClick={closeForm}>Cancel</button>
                   <button className="primary-button compact" type="submit">{editingProduct ? 'Save changes' : 'Create product'}</button>

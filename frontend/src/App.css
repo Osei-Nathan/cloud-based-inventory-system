@@ -809,6 +809,11 @@
   outline: none;
 }
 
+.product-form input[type='file'] {
+  height: auto;
+  padding: 10px;
+}
+
 .product-form input,
 .product-form select {
   height: 44px;
@@ -1373,4 +1378,211 @@
 .sale-detail-row span {
   color: #969baa;
   font-size: 12px;
+}
+
+/* Profile and account management */
+.profile-container {
+  position: relative;
+  margin-top: auto;
+}
+
+.profile-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #303545;
+  padding: 8px;
+  text-align: left;
+}
+
+.profile-trigger:hover {
+  background: #f5f7fb;
+}
+
+.profile-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+
+.profile-copy strong {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-copy span {
+  color: #969baa;
+  font-size: 11px;
+}
+
+.profile-chevron {
+  color: #969baa;
+}
+
+.profile-menu {
+  position: absolute;
+  z-index: 50;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 190px;
+  border: 1px solid #e7e9ef;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 14px 34px rgba(39, 48, 76, 0.16);
+  padding: 6px;
+}
+
+.profile-menu button {
+  width: 100%;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #50576a;
+  padding: 9px 10px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profile-menu button:hover {
+  background: #f4f6fb;
+}
+
+.profile-menu .profile-signout {
+  color: #a54c4c;
+}
+
+.profile-card {
+  max-width: 760px;
+  padding: 24px;
+}
+
+.profile-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #f0f1f4;
+  padding-bottom: 20px;
+}
+
+.profile-avatar {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2f5bea;
+  color: white;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.profile-card-header h2,
+.profile-card-header p {
+  margin: 0;
+}
+
+.profile-card-header p {
+  color: #969baa;
+  margin: 4px 0 8px;
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.profile-form label {
+  display: grid;
+  gap: 7px;
+  color: #4a5060;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.profile-form input {
+  height: 44px;
+  border: 1px solid #dfe3ec;
+  border-radius: 9px;
+  padding: 0 12px;
+}
+
+.profile-form input:disabled {
+  background: #f4f6fb;
+  color: #969baa;
+}
+
+.profile-form button {
+  width: max-content;
+  grid-column: 1 / -1;
+}
+
+.users-table {
+  min-width: 680px;
+}
+
+.users-table-head,
+.users-table-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) minmax(240px, 1.5fr) 180px;
+  align-items: center;
+  column-gap: 18px;
+  padding: 0 20px;
+}
+
+.users-table-head {
+  min-height: 48px;
+  border-bottom: 1px solid #e9ebf1;
+  background: #fafbfc;
+  color: #888f9d;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.users-table-row {
+  min-height: 72px;
+  border-bottom: 1px solid #f0f1f4;
+  color: #626979;
+}
+
+.users-table-row:last-child {
+  border-bottom: 0;
+}
+
+.users-table-row select {
+  height: 38px;
+  border: 1px solid #dfe3ec;
+  border-radius: 8px;
+  background: white;
+  color: #50576a;
+  padding: 0 10px;
+}
+
+@media (max-width: 900px) {
+  .profile-copy,
+  .profile-chevron {
+    display: none;
+  }
+
+  .profile-trigger {
+    justify-content: center;
+  }
+
+  .profile-menu {
+    right: auto;
+    left: 58px;
+  }
+
+  .profile-form {
+    grid-template-columns: 1fr;
+  }
 }

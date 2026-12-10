@@ -6,6 +6,8 @@ import Dashboard from './pages/Dashboard'
 import Products from './pages/Products'
 import Sales from './pages/Sales'
 import Reports from './pages/Reports'
+import Profile from './pages/Profile'
+import Users from './pages/Users'
 import './App.css'
 
 export default function App() {
@@ -19,6 +21,8 @@ export default function App() {
             <Route path="/products" element={<Products />} />
             <Route path="/sales" element={<Sales />} />
             <Route path="/reports" element={<Reports />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/users" element={<Users />} />
           </Route>
         </Routes>
       </AuthProvider>

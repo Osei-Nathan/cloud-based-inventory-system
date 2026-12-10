@@ -59,6 +59,7 @@ class Product(models.Model):
         default=10,
         validators=[MinValueValidator(0)]
     )
+    image = models.ImageField(upload_to='products/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     created_by = models.ForeignKey('accounts.CustomUser', on_delete=models.SET_NULL, null=True, related_name='products_created')
