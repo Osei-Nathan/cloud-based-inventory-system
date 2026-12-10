@@ -7,10 +7,11 @@ from .models import Sale, SaleItem
 
 class SaleItemSerializer(serializers.ModelSerializer):
     line_total = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+    product_name = serializers.CharField(source='product.name', read_only=True)
 
     class Meta:
         model = SaleItem
-        fields = ['id', 'product', 'quantity', 'unit_price', 'line_total', 'created_at']
+        fields = ['id', 'product', 'product_name', 'quantity', 'unit_price', 'line_total', 'created_at']
         read_only_fields = ['id', 'created_at', 'line_total']
 
     def validate(self, attrs):

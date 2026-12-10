@@ -19,6 +19,7 @@ export default function Sales() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [showForm, setShowForm] = useState(false)
+  const [expandedSale, setExpandedSale] = useState(null)
   const [customerName, setCustomerName] = useState('')
   const [items, setItems] = useState([newItem()])
 
@@ -180,12 +181,32 @@ export default function Sales() {
               {sales.length === 0 ? (
                 <div className="empty-table">No sales have been recorded yet.</div>
               ) : sales.map((sale) => (
-                <div className="sales-table-row" role="row" key={sale.id}>
-                  <strong className="sale-number">#{String(sale.id).padStart(5, '0')}</strong>
-                  <span className="sale-customer">{sale.customer_name}</span>
-                  <span>{sale.items?.length || 0} item{sale.items?.length === 1 ? '' : 's'}</span>
-                  <strong>${sale.total_amount}</strong>
-                  <span>{formatDate(sale.created_at)}</span>
+                <div key={sale.id}>
+                  <button
+                    className={`sales-table-row sale-row-button ${expandedSale === sale.id ? 'expanded' : ''}`}
+                    type="button"
+                    onClick={() => setExpandedSale(expandedSale === sale.id ? null : sale.id)}
+                  >
+                    <strong className="sale-number">#{String(sale.id).padStart(5, '0')}</strong>
+                    <span className="sale-customer">{sale.customer_name}</span>
+                    <span>{sale.items?.length || 0} item{sale.items?.length === 1 ? '' : 's'}</span>
+                    <strong>${sale.total_amount}</strong>
+                    <span>{formatDate(sale.created_at)}</span>
+                  </button>
+
+                  {expandedSale === sale.id && (
+                    <div className="sale-details">
+                      {sale.items?.map((item) => (
+                        <div className="sale-detail-row" key={item.id}>
+                          <div>
+                            <strong>{item.product_name || `Product #${item.product}`}</strong>
+                            <span>{item.quantity} × ${item.unit_price}</span>
+                          </div>
+                          <strong>${item.line_total}</strong>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

@@ -19,6 +19,8 @@ export default function Products() {
   const [categories, setCategories] = useState([])
   const [suppliers, setSuppliers] = useState([])
   const [search, setSearch] = useState('')
+  const [categoryFilter, setCategoryFilter] = useState('')
+  const [statusFilter, setStatusFilter] = useState('ALL')
   const [page, setPage] = useState(1)
   const [pagination, setPagination] = useState({ next: null, previous: null, count: 0 })
   const [loading, setLoading] = useState(true)
@@ -35,7 +37,11 @@ export default function Products() {
     setError('')
     try {
       const response = await api.get('/api/products/products/', {
-        params: { page: requestedPage, search: requestedSearch || undefined },
+        params: {
+          page: requestedPage,
+          search: requestedSearch || undefined,
+          category: categoryFilter || undefined,
+        },
       })
       setProducts(response.data.results || response.data)
       setPagination({
@@ -56,7 +62,7 @@ export default function Products() {
       loadProducts(1, search)
     }, 300)
     return () => window.clearTimeout(timer)
-  }, [search])
+  }, [search, categoryFilter])
 
   useEffect(() => {
     Promise.all([
@@ -142,6 +148,11 @@ export default function Products() {
     loadProducts(nextPage, search)
   }
 
+  const visibleProducts = products.filter((product) => {
+    if (statusFilter === 'ALL') return true
+    return product.stock_status === statusFilter
+  })
+
   return (
     <AppShell>
       <section className="management-page">
@@ -167,6 +178,28 @@ export default function Products() {
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search product name or SKU"
           />
+          <select
+            className="filter-select"
+            value={categoryFilter}
+            onChange={(event) => setCategoryFilter(event.target.value)}
+            aria-label="Filter by category"
+          >
+            <option value="">All categories</option>
+            {categories.map((category) => (
+              <option key={category.id} value={category.id}>{category.name}</option>
+            ))}
+          </select>
+          <select
+            className="filter-select"
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+            aria-label="Filter by stock status"
+          >
+            <option value="ALL">All stock levels</option>
+            <option value="IN_STOCK">In stock</option>
+            <option value="LOW_STOCK">Low stock</option>
+            <option value="OUT_OF_STOCK">Out of stock</option>
+          </select>
         </div>
 
         <div className="table-card">
@@ -183,9 +216,9 @@ export default function Products() {
                 {isAdmin && <span>Actions</span>}
               </div>
 
-              {products.length === 0 ? (
-                <div className="empty-table">No products match your search.</div>
-              ) : products.map((product) => (
+              {visibleProducts.length === 0 ? (
+                <div className="empty-table">No products match your filters.</div>
+              ) : visibleProducts.map((product) => (
                 <div className="product-table-row" role="row" key={product.id}>
                   <div className="product-name-cell">
                     <div className="product-avatar">{product.name.charAt(0)}</div>

@@ -74,6 +74,26 @@ export default function Dashboard() {
             <strong>${summary?.average_order_value ?? '—'}</strong>
             <span>Per completed sale</span>
           </article>
+          <article className="metric-card warning-card">
+            <p>Low stock</p>
+            <strong>{lowStock.length}</strong>
+            <span>Products needing attention</span>
+          </article>
+        </section>
+
+        <section className="quick-actions" aria-label="Quick actions">
+          <button type="button" onClick={() => navigate('/products')}>
+            <span>Browse catalog</span>
+            <strong>View products →</strong>
+          </button>
+          <button type="button" onClick={() => navigate('/sales')}>
+            <span>Record revenue</span>
+            <strong>Create a sale →</strong>
+          </button>
+          <button type="button" onClick={() => navigate('/reports')}>
+            <span>Review performance</span>
+            <strong>Open reports →</strong>
+          </button>
         </section>
 
         <section className="dashboard-grid">
