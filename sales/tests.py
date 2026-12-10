@@ -60,6 +60,37 @@ class SalesDomainTests(TestCase):
         with self.assertRaises(ValidationError):
             item.full_clean()
 
+    def test_sale_item_deletion_restores_stock(self):
+        sale = Sale.objects.create(customer_name='Jane Doe', created_by=self.staff)
+        item = SaleItem.objects.create(
+            sale=sale,
+            product=self.product,
+            quantity=3,
+            unit_price=Decimal('1200.00'),
+        )
+
+        item.delete()
+        sale.recalculate_total()
+
+        self.product.refresh_from_db()
+        sale.refresh_from_db()
+        self.assertEqual(self.product.stock_quantity, 10)
+        self.assertEqual(sale.total_amount, Decimal('0.00'))
+
+    def test_sale_deletion_restores_all_item_stock(self):
+        sale = Sale.objects.create(customer_name='Jane Doe', created_by=self.staff)
+        SaleItem.objects.create(
+            sale=sale,
+            product=self.product,
+            quantity=3,
+            unit_price=Decimal('1200.00'),
+        )
+
+        sale.delete()
+
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock_quantity, 10)
+
 
 class SalesAPITests(TestCase):
     def setUp(self):
@@ -105,3 +136,25 @@ class SalesAPITests(TestCase):
         self.assertEqual(response.data['total_amount'], '500.00')
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock_quantity, 4)
+
+    def test_staff_sale_with_insufficient_stock_is_rejected_atomically(self):
+        self.client.force_authenticate(user=self.staff)
+        response = self.client.post(
+            '/api/sales/sales/',
+            {
+                'customer_name': 'Blocked Retail',
+                'items': [
+                    {
+                        'product': self.product.id,
+                        'quantity': 999,
+                        'unit_price': '250.00',
+                    }
+                ],
+            },
+            format='json',
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(Sale.objects.count(), 0)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock_quantity, 6)

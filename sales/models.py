@@ -28,6 +28,12 @@ class Sale(models.Model):
         self.total_amount = sum(item.line_total for item in self.items.all())
         self.save(update_fields=['total_amount'])
 
+    def delete(self, *args, **kwargs):
+        for item in list(self.items.select_related('product')):
+            item.product.stock_quantity += item.quantity
+            item.product.save(update_fields=['stock_quantity'])
+        return super().delete(*args, **kwargs)
+
 
 class SaleItem(models.Model):
     """Represents an individual item in a sale."""
@@ -48,17 +54,50 @@ class SaleItem(models.Model):
         super().clean()
         if self.quantity <= 0:
             raise ValidationError({'quantity': 'Quantity must be greater than zero.'})
-        if self.product.stock_quantity < self.quantity:
+
+        available = self.product.stock_quantity
+        if self.pk:
+            previous = SaleItem.objects.select_related('product').get(pk=self.pk)
+            if previous.product_id == self.product_id:
+                available += previous.quantity
+
+        if available < self.quantity:
             raise ValidationError(
-                {'quantity': f'Not enough stock for {self.product.name}. Available: {self.product.stock_quantity}'}
+                {'quantity': f'Not enough stock for {self.product.name}. Available: {available}'}
             )
 
     def save(self, *args, **kwargs):
         self.full_clean()
+
+        previous = None
+        if self.pk:
+            previous = SaleItem.objects.select_related('product').get(pk=self.pk)
+
         super().save(*args, **kwargs)
-        self.product.stock_quantity -= self.quantity
+
+        if previous is None:
+            self.product.stock_quantity -= self.quantity
+        elif previous.product_id != self.product_id:
+            previous.product.stock_quantity += previous.quantity
+            previous.product.save(update_fields=['stock_quantity'])
+            self.product.stock_quantity -= self.quantity
+        else:
+            stock_change = self.quantity - previous.quantity
+            self.product.stock_quantity -= stock_change
+
         self.product.save(update_fields=['stock_quantity'])
         self.sale.recalculate_total()
+
+    def delete(self, *args, **kwargs):
+        sale_id = self.sale_id
+        self.product.stock_quantity += self.quantity
+        self.product.save(update_fields=['stock_quantity'])
+        result = super().delete(*args, **kwargs)
+
+        if Sale.objects.filter(pk=sale_id).exists():
+            Sale.objects.get(pk=sale_id).recalculate_total()
+
+        return result
 
     def __str__(self):
         return f"{self.product.name} x {self.quantity}"
