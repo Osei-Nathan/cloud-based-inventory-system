@@ -4,6 +4,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Products from './pages/Products'
+import Sales from './pages/Sales'
 import PlaceholderPage from './pages/PlaceholderPage'
 import './App.css'
 
@@ -16,7 +17,7 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/products" element={<Products />} />
-            <Route path="/sales" element={<PlaceholderPage title="Sales" description="Sales creation and transaction history will be built here next." />} />
+            <Route path="/sales" element={<Sales />} />
             <Route path="/reports" element={<PlaceholderPage title="Reports" description="Detailed inventory and revenue reports will be available here." />} />
           </Route>
         </Routes>
