@@ -4,6 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
+from django.db.models import F
 
 from .models import Category, Supplier, Product
 from .serializers import CategorySerializer, SupplierSerializer, ProductSerializer
@@ -100,7 +101,7 @@ class ProductViewSet(viewsets.ModelViewSet):
     @action(detail=False, methods=['get'])
     def low_stock(self, request):
         """Get products below low stock threshold"""
-        products = Product.objects.filter(stock_quantity__lte=self.queryset.model._meta.get_field('low_stock_threshold').default)
+        products = Product.objects.filter(stock_quantity__lte=F('low_stock_threshold'))
         serializer = self.get_serializer(products, many=True)
         return Response(serializer.data)
     

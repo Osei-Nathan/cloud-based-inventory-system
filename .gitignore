@@ -9,3 +9,5 @@ db.sqlite3
 media/
 staticfiles/
 create_test_users.py
+frontend/node_modules/
+frontend/dist/
