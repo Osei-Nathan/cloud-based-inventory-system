@@ -1026,6 +1026,113 @@
   font-size: 24px;
 }
 
+/* Reports */
+.reports-page .management-header {
+  align-items: center;
+}
+
+.report-export {
+  min-height: 42px;
+}
+
+.report-export:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.report-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.report-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.report-panel {
+  min-width: 0;
+}
+
+.recent-sales-panel {
+  grid-column: 1 / -1;
+}
+
+.ranking-list,
+.recent-sales-list {
+  display: grid;
+}
+
+.ranking-row,
+.recent-sale-row {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  border-top: 1px solid #f0f1f4;
+}
+
+.ranking-row {
+  gap: 12px;
+}
+
+.ranking-row > strong {
+  margin-left: auto;
+  color: #303545;
+  font-size: 14px;
+}
+
+.ranking-position,
+.stock-ring {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf2ff;
+  color: #365fd1;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.stock-ring {
+  background: #fff3df;
+  color: #a86b16;
+}
+
+.ranking-product {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ranking-product strong {
+  overflow: hidden;
+  color: #303545;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ranking-product span,
+.recent-sale-row span {
+  color: #969baa;
+  font-size: 12px;
+}
+
+.recent-sale-row {
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.recent-sale-row > div {
+  display: grid;
+  gap: 4px;
+}
+
+.recent-sale-row strong {
+  color: #303545;
+  font-size: 14px;
+}
+
 @media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 82px minmax(0, 1fr);
@@ -1088,6 +1195,10 @@
 
   .product-table {
     min-width: 980px;
+  }
+
+  .report-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

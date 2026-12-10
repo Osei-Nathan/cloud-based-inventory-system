@@ -5,7 +5,7 @@ import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Products from './pages/Products'
 import Sales from './pages/Sales'
-import PlaceholderPage from './pages/PlaceholderPage'
+import Reports from './pages/Reports'
 import './App.css'
 
 export default function App() {
@@ -18,7 +18,7 @@ export default function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/products" element={<Products />} />
             <Route path="/sales" element={<Sales />} />
-            <Route path="/reports" element={<PlaceholderPage title="Reports" description="Detailed inventory and revenue reports will be available here." />} />
+            <Route path="/reports" element={<Reports />} />
           </Route>
         </Routes>
       </AuthProvider>
