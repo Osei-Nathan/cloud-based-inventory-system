@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../context/AuthContext'
 
 export default function Dashboard() {
+  const navigate = useNavigate()
   const { user, logout } = useAuth()
   const [summary, setSummary] = useState(null)
   const [topProducts, setTopProducts] = useState([])
@@ -30,10 +32,10 @@ export default function Dashboard() {
         </div>
 
         <nav>
-          <button className="nav-item active">Dashboard</button>
-          <button className="nav-item">Products</button>
-          <button className="nav-item">Sales</button>
-          <button className="nav-item">Reports</button>
+          <button className="nav-item active" onClick={() => navigate('/')}>Dashboard</button>
+          <button className="nav-item" onClick={() => navigate('/products')}>Products</button>
+          <button className="nav-item" onClick={() => navigate('/sales')}>Sales</button>
+          <button className="nav-item" onClick={() => navigate('/reports')}>Reports</button>
         </nav>
 
         <button className="logout-button" onClick={logout}>Sign out</button>
